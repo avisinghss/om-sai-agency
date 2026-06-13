@@ -38,12 +38,6 @@ export default function Items({ products, onAddToCart }) {
                     {product.price.startsWith('₹') ? product.price : `₹${product.price}`}
                   </span>
                 </div>
-                <button 
-                  onClick={onAddToCart} 
-                  className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all"
-                >
-                  Add to Cart
-                </button>
               </div>
             </div>
           ))}

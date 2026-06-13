@@ -8,7 +8,6 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch products from Supabase cloud database
   useEffect(() => {
     async function fetchProducts() {
       try {
@@ -25,10 +24,8 @@ export default function App() {
         setLoading(false);
       }
     }
-
     fetchProducts();
 
-    // Set up a live channel to refresh automatically when data changes
     const systemSubscription = supabase
       .channel('schema-db-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
@@ -37,7 +34,7 @@ export default function App() {
       .subscribe();
 
     return () => {
-      supabase.removeChannel(systemSubscription);
+      if (systemSubscription) supabase.removeChannel(systemSubscription);
     };
   }, []);
 

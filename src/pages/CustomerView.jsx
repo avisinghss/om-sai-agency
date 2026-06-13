@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, Search, Menu, X, MessageSquare } from 'lucide-react';
 import Banner from '../components/Banner';
+import HeroBanner from '../components/HeroBanner';
 import Items from '../components/Items';
 
 export default function CustomerView({ products }) {
@@ -20,20 +21,11 @@ export default function CustomerView({ products }) {
             <a href="#products" className="hover:text-blue-900">Product</a>
           </nav>
 
-          <div className="flex items-center gap-4">
-            <Search className="w-5 h-5 text-slate-500 cursor-pointer" />
-            <button className="relative p-2 text-slate-600 hover:text-blue-900" onClick={() => setCartCount(c => c + 1)}>
-              <ShoppingCart className="w-6 h-6" />
-              <span className="absolute top-0 right-0 bg-emerald-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">{cartCount}</span>
-            </button>
-            <span className="text-xs font-semibold text-slate-500 hidden sm:inline">Cart</span>
-            <button className="md:hidden p-2" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          
         </div>
 
         {/* Mobile View Navigation Dropdown */}
+        
         {isMobileMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 shadow-lg absolute w-full left-0">
             <a href="#home" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 text-slate-700 font-medium">Home</a>
@@ -44,6 +36,7 @@ export default function CustomerView({ products }) {
       </header>
 
       {/* MODULAR COMPONENT BLOCKS */}
+      <HeroBanner />
       <Banner />
       <Items products={products} onAddToCart={() => setCartCount(c => c + 1)} />
 
@@ -59,8 +52,9 @@ export default function CustomerView({ products }) {
 
       {/* CONTACT INFO FOOTER */}
       <footer className="bg-slate-900 text-slate-400 text-xs py-8 px-4 text-center border-t border-slate-800 space-y-2">
-        <p>📍 115 Sensor Street Road, Balsisar, CA 92378</p>
+        <p>📍 Near Mishra Colony, Quazipura Railway Crossing, Ballia U.P.</p>
         <p>✉ email@yourritos.com</p>
+        <p>📞 +917050214839</p>
       </footer>
 
       {/* FIXED WHATSAPP INTERFACE */}
